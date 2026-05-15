@@ -76,8 +76,8 @@ List* getEdges(Graph* g, const char* label) {
 int getWeight(Graph* g, const char* label1, const char* label2) {
     if (g == NULL || label1 == NULL || label2 ==  NULL) return -1;
     
-    if(map_search(g->adjacencyMap, (void*)label1) == NULL) return -1;
-    if(map_search(g->adjacencyMap, (void*)label2) == NULL) return -1;
+    //if(map_search(g->adjacencyMap, (void*)label1) == NULL) return -1;
+    //if(map_search(g->adjacencyMap, (void*)label2) == NULL) return -1;
     
     List *aristas = map_search(g->adjacencyMap, (void*)label1)->value;
     Edge *aux = list_first(aristas);
