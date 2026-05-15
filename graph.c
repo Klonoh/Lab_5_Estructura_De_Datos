@@ -42,7 +42,8 @@ void addNode(Graph* g, const char* label) {
     if (g == NULL || label == NULL) return;
     if(map_search(g->adjacencyMap, (void*)label) != NULL) return;
     List *lista = list_create();
-    map_insert(g->adjacencyMap, (void*)label, lista);
+    char *nombre = strdup(label);
+    map_insert(g->adjacencyMap, nombre, lista);
 
 }
 
@@ -57,8 +58,9 @@ void addEdge(Graph* g, const char* src, const char* dest, int weight) {
     List *aristas = map_search(g->adjacencyMap, (void*)src)->value;
     Edge *conexion = malloc(sizeof(Edge));
     if(conexion == NULL) return;
+    char *destino = strdup(dest);
     conexion->weight = weight;
-    conexion->target = (char*)dest;
+    conexion->target = destino;
     list_pushBack(aristas, conexion);
     
 
