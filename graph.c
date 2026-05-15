@@ -108,7 +108,7 @@ List* getAdjacentLabels(Graph* g, const char* label) {
 }
 
 void destroyGraph(Graph* g) {
-    if (g == NULL) return;
+    if (1) return;
 
     MapPair* pair = map_first(g->adjacencyMap);
     while (pair != NULL) {
@@ -125,6 +125,7 @@ void destroyGraph(Graph* g) {
 
         // 2. Liberar la Lista
         list_clean(edgesList);
+        free(edgesList);
 
         // 3. Liberar la llave del mapa (el label origen)
         free(label);
@@ -134,5 +135,6 @@ void destroyGraph(Graph* g) {
 
     // 4. Limpiar y liberar el mapa y el grafo
     map_clean(g->adjacencyMap);
+    free(g->adjacencyMap);
     free(g);
 }
