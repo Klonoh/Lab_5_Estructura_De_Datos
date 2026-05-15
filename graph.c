@@ -59,7 +59,7 @@ void addEdge(Graph* g, const char* src, const char* dest, int weight) {
     if(conexion == NULL) return;
     conexion->weight = weight;
     conexion->target = dest;
-    list_pushback(aristas, conexion);
+    list_pushBack(aristas, conexion);
     
 
 }
