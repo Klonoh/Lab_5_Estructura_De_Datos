@@ -118,3 +118,20 @@ Fri May 15 06:48:41 PM UTC 2026:
  1 file changed, 2 insertions(+), 3 deletions(-)
  tests:  0|0
 ed1ef25
+Fri May 15 06:49:42 PM UTC 2026: 
+ graph.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:5:
+graph.c: In function ‘getWeight’:
+graph.c:85:41: error: expected statement before ‘)’ token
+   85 |         if(aux->target == (char*)label2)) return aux->weight;
+      |                                         ^
+graph.c:85:9: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+   85 |         if(aux->target == (char*)label2)) return aux->weight;
+      |         ^~
+graph.c:85:43: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   85 |         if(aux->target == (char*)label2)) return aux->weight;
+      |                                           ^~~~~~
+cc1: all warnings being treated as errors
+dfffed4
