@@ -17,6 +17,7 @@ struct Graph {
     Map* adjacencyMap; 
 };
 
+
 // Función auxiliar para comparar strings en el mapa
 int is_equal_string(void *key1, void *key2) {
     return strcmp((char*)key1, (char*)key2) == 0;
@@ -46,7 +47,20 @@ void addNode(Graph* g, const char* label) {
 }
 
 void addEdge(Graph* g, const char* src, const char* dest, int weight) {
-    if (!g || !src || !dest) return;
+    if (g == NULL || src == NULL || dest == NULL || weight == NULL) return;
+    if(map_search(g->adjacencyMap, (void*)src) == NULL){
+        return;
+    }
+    if(map_search(g->adjacencyMap, (void*)dest) == NULL){
+        addNode(g, dest);
+    }
+    List *aristas = map_search(g->adjacencyMap, (void*)src)->value;
+    Edge *conexion = malloc(sizeof(Edge));
+    if(conexion == NULL) return;
+    conexion->weight = weight;
+    conexion->target = dest;
+    list_pushback(aristas, conexion);
+    
 
 }
 

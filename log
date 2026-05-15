@@ -25,3 +25,21 @@ Fri May 15 06:10:33 PM UTC 2026:
  1 file changed, 4 insertions(+), 1 deletion(-)
  tests:  0|0
 15f13ab
+Fri May 15 06:24:57 PM UTC 2026: 
+ graph.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:5:
+graph.c: In function ‘addEdge’:
+graph.c:50:60: error: comparison between pointer and integer [-Werror]
+   50 |     if (g == NULL || src == NULL || dest == NULL || weight == NULL) return;
+      |                                                            ^~
+graph.c:61:22: error: assignment discards ‘const’ qualifier from pointer target type [-Werror=discarded-qualifiers]
+   61 |     conexion->target = dest;
+      |                      ^
+graph.c:62:5: error: implicit declaration of function ‘list_pushback’; did you mean ‘list_pushBack’? [-Wimplicit-function-declaration]
+   62 |     list_pushback(aristas, conexion);
+      |     ^~~~~~~~~~~~~
+      |     list_pushBack
+cc1: all warnings being treated as errors
+a371400
