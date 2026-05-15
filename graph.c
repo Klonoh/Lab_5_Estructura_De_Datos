@@ -30,6 +30,10 @@ Graph* createGraph() {
     Graph *new = malloc(sizeof(Graph));
     if(new == NULL) return NULL;
     new->adjacencyMap = map_create(is_equal_string);
+    if(new->adjacencyMap == NULL){
+        free(new);
+        return NULL;
+    }
     return new;
 }
 
