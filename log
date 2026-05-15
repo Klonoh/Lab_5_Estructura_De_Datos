@@ -78,3 +78,21 @@ Fri May 15 06:31:15 PM UTC 2026:
  1 file changed, 5 insertions(+), 2 deletions(-)
  tests:  0|0
 a4052e3
+Fri May 15 06:43:53 PM UTC 2026: 
+ graph.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+Compilation failed
+In file included from test.c:5:
+graph.c: In function ‘getWeight’:
+graph.c:77:22: error: ‘label’ undeclared (first use in this function); did you mean ‘label2’?
+   77 |     if (g == NULL || label == NULL || label2 ==  NULL) return -1;
+      |                      ^~~~~
+      |                      label2
+graph.c:77:22: note: each undeclared identifier is reported only once for each function it appears in
+graph.c:83:21: error: invalid initializer
+   83 |         Edge next = list_next(aristas);
+      |                     ^~~~~~~~~
+graph.c:85:15: error: incompatible types when assigning to type ‘Edge *’ from type ‘Edge’
+   85 |         aux = next;
+      |               ^~~~
+37e8589
