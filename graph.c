@@ -77,7 +77,6 @@ int getWeight(Graph* g, const char* label1, const char* label2) {
     if (g == NULL || label1 == NULL || label2 ==  NULL) return -1;
     
     if(map_search(g->adjacencyMap, (void*)label1) == NULL) return -1;
-    if(map_search(g->adjacencyMap, (void*)label2) == NULL) return -1;
     
     MapPair *nodo = map_search(g->adjacencyMap, (void*)label1);
     List *aristas = nodo->value;
