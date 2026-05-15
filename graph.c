@@ -58,7 +58,7 @@ void addEdge(Graph* g, const char* src, const char* dest, int weight) {
     Edge *conexion = malloc(sizeof(Edge));
     if(conexion == NULL) return;
     conexion->weight = weight;
-    conexion->target = dest;
+    conexion->target = (char*)dest;
     list_pushBack(aristas, conexion);
     
 
