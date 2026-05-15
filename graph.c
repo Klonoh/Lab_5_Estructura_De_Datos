@@ -114,10 +114,14 @@ void destroyGraph(Graph* g) {
     while (pair != NULL) {
         char* label = (char*)pair->key;
         List* edgesList = (List*)pair->value;
+
+        // 1. Liberar cada Arista (y su string 'target')
         Edge* e = (Edge*)list_first(edgesList);
-        while (e != NULL) { 
+        while (e != NULL) {
+            Edge *next = list_next(edgesList);
+            free(e->target); // Liberamos la copia del string destino
             free(e);         // Liberamos la arista
-            e = (Edge*)list_next(edgesList);
+            e = next;
         }
 
         // 2. Liberar la Lista
