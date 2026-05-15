@@ -65,9 +65,12 @@ void addEdge(Graph* g, const char* src, const char* dest, int weight) {
 }
 
 List* getEdges(Graph* g, const char* label) {
-    if (!g || !label) return NULL;
+    if (g == NULL || label == NULL) return NULL;
+    if(map_search(g->adjacencyMap, (void*)label) == NULL) return NULL;
+    List *aristas = map_search(g->adjacencyMap, (void*)label)->value;
+    
 
-    return NULL;
+    return aristas;
 }
 
 int getWeight(Graph* g, const char* label1, const char* label2) {
