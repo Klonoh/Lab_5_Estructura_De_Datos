@@ -108,7 +108,7 @@ List* getAdjacentLabels(Graph* g, const char* label) {
 }
 
 void destroyGraph(Graph* g) {
-    if (g == NULL) return;
+    if (!g) return;
 
     MapPair* pair = map_first(g->adjacencyMap);
     while (pair != NULL) {
@@ -118,10 +118,9 @@ void destroyGraph(Graph* g) {
         // 1. Liberar cada Arista (y su string 'target')
         Edge* e = (Edge*)list_first(edgesList);
         while (e != NULL) {
-            Edge *next = list_next(edgesList);
             free(e->target); // Liberamos la copia del string destino
             free(e);         // Liberamos la arista
-            e = next;
+            e = (Edge*)list_next(edgesList);
         }
 
         // 2. Liberar la Lista
