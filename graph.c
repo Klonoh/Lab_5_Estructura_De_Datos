@@ -82,7 +82,10 @@ int getWeight(Graph* g, const char* label1, const char* label2) {
     List *aristas = map_search(g->adjacencyMap, (void*)label1)->value;
     Edge *aux = list_first(aristas);
     while(aux != NULL){
-        if(aux->target == (char*)label2) return aux->weight;
+        if(aux->target == (char*)label2){
+            int *peso = aux->weight;
+            return peso;
+        }
         aux = list_next(aristas);
     }
     return -1; 

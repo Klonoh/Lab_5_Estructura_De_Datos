@@ -153,3 +153,16 @@ Fri May 15 06:53:20 PM UTC 2026:
 Fri May 15 06:57:34 PM UTC 2026: 
  tests:  0|0
 bac7221
+Fri May 15 06:59:15 PM UTC 2026: 
+ graph.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:5:
+graph.c: In function ‘getWeight’:
+graph.c:86:25: error: initialization of ‘int *’ from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+   86 |             int *peso = aux->weight;
+      |                         ^~~
+graph.c:87:20: error: returning ‘int *’ from a function with return type ‘int’ makes integer from pointer without a cast [-Wint-conversion]
+   87 |             return peso;
+      |                    ^~~~
+1caaf57
