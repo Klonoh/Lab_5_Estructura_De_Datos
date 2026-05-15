@@ -83,7 +83,7 @@ int getWeight(Graph* g, const char* label1, const char* label2) {
     Edge *aux = list_first(aristas);
     while(aux != NULL){
         if(aux->target == (char*)label2){
-            int *peso = aux->weight;
+            int peso = aux->weight;
             return peso;
         }
         aux = list_next(aristas);
