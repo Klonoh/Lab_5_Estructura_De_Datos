@@ -96,3 +96,15 @@ graph.c:85:15: error: incompatible types when assigning to type ‘Edge *’ fro
    85 |         aux = next;
       |               ^~~~
 37e8589
+Fri May 15 06:44:19 PM UTC 2026: 
+ graph.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+Compilation failed
+In file included from test.c:5:
+graph.c: In function ‘getWeight’:
+graph.c:80:56: error: ‘label’ undeclared (first use in this function); did you mean ‘label2’?
+   80 |     List *aristas = map_search(g->adjacencyMap, (void*)label)->value;
+      |                                                        ^~~~~
+      |                                                        label2
+graph.c:80:56: note: each undeclared identifier is reported only once for each function it appears in
+4c8602d
